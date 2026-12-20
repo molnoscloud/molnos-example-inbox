@@ -17,7 +17,8 @@ async function collectMjsFiles(dir) {
     } else if (
       entry.isFile() &&
       entry.name.endsWith('.mjs') &&
-      entry.name !== 'config.mjs'
+      entry.name !== 'config.mjs' &&
+      entry.name !== 'lib.mjs'
     ) {
       files.push(fullPath);
     }
@@ -37,7 +38,7 @@ await build({
   entryPoints,
   bundle: true,
   minify: true,
-  target: 'es2024',
+  target: 'es2020',
   outbase: SRC_DIR,
   outdir: OUT_DIR,
   platform: 'node',

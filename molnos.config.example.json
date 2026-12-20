@@ -13,15 +13,16 @@
     "initialUser": {
       "userName": "Demo User",
       "email": "user@mydomain.cloud"
-    }
+    },
+    "signedUrlSecret": "your-signed-url-secret-change-this"
   },
   "auth": {
-    "jwtSecret": "your-jwt-secret",
+    "jwtSecret": "your-jwt-secret-change-this",
     "consoleUrl": "http://localhost:8000"
   },
   "server": {
     "allowedDomains": [
-      "*"
+      "http://localhost:8000"
     ]
   }
 }

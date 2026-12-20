@@ -3,7 +3,7 @@
   "version": "1",
   "context": {
     "name": "inbox-demo",
-    "intent": "Support users with secure messaging across MolnOS. Naturally weave all MolnOS infrastructure services into a functional, lean inbox system.",
+    "intent": "Support users with secure messaging across MolnOS. Demonstrates sites, functions (artifact deploys), databases, storage, schemas, applications, and observability working together.",
     "attributes": {
       "domain": "messaging",
       "tier": "example"
@@ -15,16 +15,22 @@
         "source": "dist/get-message-list.js",
         "id": "getlstfn",
         "methods": [
-          "GET",
-          "POST"
+          "GET"
         ],
+        "allowUnauthenticated": true,
         "bindings": [
           {
             "service": "databases",
-            "resource": "inbox-messages",
             "permissions": [
-              "read",
-              "write"
+              {
+                "resource": "table",
+                "actions": [
+                  "read"
+                ],
+                "targets": [
+                  "inbox-messages"
+                ]
+              }
             ]
           }
         ],
@@ -38,16 +44,22 @@
         "source": "dist/get-message.js",
         "id": "getmsgfn",
         "methods": [
-          "GET",
           "POST"
         ],
+        "allowUnauthenticated": true,
         "bindings": [
           {
             "service": "databases",
-            "resource": "inbox-messages",
             "permissions": [
-              "read",
-              "write"
+              {
+                "resource": "table",
+                "actions": [
+                  "read"
+                ],
+                "targets": [
+                  "inbox-messages"
+                ]
+              }
             ]
           }
         ],
@@ -63,13 +75,34 @@
         "methods": [
           "POST"
         ],
+        "allowUnauthenticated": true,
         "bindings": [
           {
             "service": "databases",
-            "resource": "inbox-messages",
             "permissions": [
-              "read",
-              "write"
+              {
+                "resource": "table",
+                "actions": [
+                  "write"
+                ],
+                "targets": [
+                  "inbox-messages"
+                ]
+              }
+            ]
+          },
+          {
+            "service": "schemas",
+            "permissions": [
+              {
+                "resource": "schema",
+                "actions": [
+                  "validate"
+                ],
+                "targets": [
+                  "inbox-message"
+                ]
+              }
             ]
           }
         ],
@@ -98,6 +131,9 @@
         "description": "Schema for inbox messages",
         "schema": {
           "properties": {
+            "id": {
+              "type": "string"
+            },
             "from": {
               "type": "string"
             },
@@ -112,13 +148,19 @@
             },
             "images": {
               "type": "array"
+            },
+            "date": {
+              "type": "string"
             }
           },
           "required": [
+            "id",
             "from",
             "to",
             "subject",
-            "body"
+            "body",
+            "images",
+            "date"
           ],
           "additionalProperties": false
         }

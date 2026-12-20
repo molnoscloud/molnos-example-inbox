@@ -1,7 +1,7 @@
 {
   "name": "molnos-example-inbox",
   "description": "Inbox example application running on MolnOS.",
-  "version": "1.4.0",
+  "version": "2.0.0",
   "author": "MolnOS",
   "license": "MIT",
   "keywords": [],
@@ -19,7 +19,7 @@
     "diff": "molnos iac diff molnos.json",
     "sync": "npm run build && molnos iac apply molnos.json --prune",
     "deploy": "npm run build && molnos iac apply molnos.json",
-    "destroy": "molnos context destroy inbox-demo"
+    "destroy": "molnos context destroy inbox-demo --force"
   },
   "devDependencies": {
     "@biomejs/biome": "latest",

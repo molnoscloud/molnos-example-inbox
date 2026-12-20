@@ -73,13 +73,13 @@ async function loadInbox() {
     messages = DEMO_MESSAGES;
   } else {
     try {
-      const userEmail = api.userIdentity?.email;
-
-      if (!userEmail) {
-        console.error('User email not available');
+      if (!api.userIdentity?.email) {
+        console.error('User identity not loaded');
         messages = [];
       } else {
-        messages = await api.functions.run('listMessages', { userEmail });
+        // Identity is derived server-side from the Bearer token —
+        // no email argument is sent or accepted.
+        messages = await api.functions.run('listMessages');
 
         // Ensure messages is an array
         if (!Array.isArray(messages)) {
@@ -125,8 +125,7 @@ async function openMessage(id) {
     msg = DEMO_MESSAGES.find((m) => m.id === id);
   } else {
     try {
-      const userEmail = api.userIdentity?.email;
-      const response = await api.functions.run('getMessage', { id, userEmail });
+      const response = await api.functions.run('getMessage', { id });
 
       // Parse response if it's a JSON string
       if (typeof response === 'string') {
@@ -273,8 +272,9 @@ document.getElementById('composeForm').onsubmit = async (e) => {
     }
   }
 
+  // `from` is intentionally omitted: the function derives it from the
+  // caller's token (whoami), never from the request body.
   const payload = {
-    from: api.userIdentity?.email || 'Anonymous',
     to: document.getElementById('to').value,
     subject: document.getElementById('subject').value,
     body: document.getElementById('body').value,
@@ -390,6 +390,18 @@ class API {
     },
 
     logout: () => {
+      // Revoke the refresh token server-side too (MolnOS 2.0), so the
+      // session dies everywhere — not just in this browser. Always
+      // succeeds from the client's point of view; sign out regardless.
+      const refreshToken = this.refreshToken;
+      if (refreshToken) {
+        fetch(`${this.baseUrl}/auth/logout`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ refreshToken }),
+          keepalive: true
+        }).catch(() => {});
+      }
       this.auth.clearTokens();
       // Redirect to signin
       window.location.href = 'index.html';
@@ -421,16 +433,44 @@ class API {
   functions = {
     /**
      * @description Run a MolnOS serverless function.
+     *
+     * The invocation is intentionally unauthenticated at the MolnOS layer:
+     * the base `user` role cannot invoke functions (no
+     * `functions.function.execute`). The user's access token is forwarded
+     * in `x-user-token` instead, a header MolnOS does not treat as
+     * invocation auth. The function introspects it with
+     * /identity/whoami to derive the caller's identity, and reaches the
+     * database through its declared (least-privilege) bindings.
      */
     run: async (functionName, payload = null) => {
       const functionId = FUNCTION_IDS[functionName];
       if (!functionId) throw new Error('Missing function ID to call!');
 
-      const options = payload
-        ? { method: 'POST', body: payload }
-        : { method: 'GET' };
+      const headers = {
+        'Content-Type': 'application/json',
+        'x-user-token': `Bearer ${this.token}`
+      };
 
-      return this.request(`/functions/run/${functionId}`, options);
+      const options = payload
+        ? { method: 'POST', headers, body: JSON.stringify(payload) }
+        : { method: 'GET', headers };
+
+      const response = await fetch(
+        `${this.baseUrl}/functions/run/${functionId}`,
+        options
+      );
+
+      if (!response.ok) {
+        const error = await response.text();
+        throw new Error(error || response.statusText);
+      }
+
+      const contentType = response.headers.get('content-type');
+      if (contentType?.includes('application/json')) {
+        return await response.json();
+      }
+
+      return await response.text();
     }
   };
 
