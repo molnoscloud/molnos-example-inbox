@@ -1,5 +1,5 @@
 {
-  "$schema": "https://schemas.molnos.cloud/schema-config-v1.json",
+  "$schema": "https://schemas.molnos.cloud/schema-config-v2.json",
   "email": {
     "emailSubject": "Sign In To MolnOS",
     "user": "signin@mydomain.cloud",
