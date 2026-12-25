@@ -171,7 +171,7 @@
         "id": "inboxapp",
         "description": "MolnOS Inbox Application",
         "redirectUris": [
-          "http://localhost:3000/sites/projects/inbox-site/auth-callback.html"
+          "http://127.0.0.1:3310/sites/projects/inbox-site/auth-callback.html"
         ]
       }
     }

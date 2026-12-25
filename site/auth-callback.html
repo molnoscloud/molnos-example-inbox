@@ -46,7 +46,7 @@
       <div id="error" class="error-box" style="display: none;">
         <h2>Authentication Failed</h2>
         <p id="errorMessage"></p>
-        <button onclick="window.location.href='index.html'" class="pill">Return to Sign In</button>
+        <button type="button" onclick="window.location.href='index.html'" class="pill">Return to Sign In</button>
       </div>
     </div>
 
@@ -80,7 +80,7 @@
 
         try {
           // Verify the magic link token by calling /auth/verify
-          const apiBaseUrl = window.location.origin.replace(/\/sites\/projects\/[^\/]+$/, '');
+          const apiBaseUrl = window.location.origin.replace(/\/sites\/projects\/[^/]+$/, '');
           const verifyUrl = `${apiBaseUrl}/auth/verify?token=${encodeURIComponent(token)}&email=${encodeURIComponent(email)}`;
 
           const response = await fetch(verifyUrl);

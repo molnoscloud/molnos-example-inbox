@@ -9,10 +9,10 @@ export const config = {
   // `npm run build && npm run deploy`.
   //
   // NOTE: the Mikro lane's fetch is http:// only (HTTPS rides an explicit
-  // MIKRO_HTTPS_MAP). For local development against http://localhost:3000
+  // MIKRO_HTTPS_MAP). For local development against http://127.0.0.1:3310
   // this works unchanged on both lanes. For a production HTTPS API on the
   // Mikro lane, either point this at a local HTTPS-terminating proxy, or
   // deploy the functions on the Node lane, or configure MIKRO_HTTPS_MAP on
   // the host.
-  apiBaseUrl: 'http://localhost:3000'
+  apiBaseUrl: 'http://127.0.0.1:3310'
 };

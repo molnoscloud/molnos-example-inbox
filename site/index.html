@@ -28,18 +28,18 @@
         <header class="app-header">
           <h1>Inbox</h1>
           <div class="header-actions">
-            <button id="composeBtn" class="pill">New message</button>
+            <button type="button" id="composeBtn" class="pill">New message</button>
           </div>
         </header>
         <ul id="messageList" class="message-list"></ul>
       </section>
 
       <!-- Sign out button (fixed) -->
-      <button id="signOutBtn" class="pill sign-out-btn hidden">Sign out</button>
+      <button type="button" id="signOutBtn" class="pill sign-out-btn hidden">Sign out</button>
 
       <!-- Message view -->
       <section id="messageView" class="view hidden">
-        <button class="link" id="backToInbox">← Back</button>
+        <button type="button" class="link" id="backToInbox">← Back</button>
 
         <div class="message">
           <div class="message-meta">
@@ -47,7 +47,7 @@
             <div id="msgDate" class="muted"></div>
           </div>
 
-          <h2 id="msgSubject"></h2>
+          <h2 id="msgSubject">Message</h2>
           <p id="msgBody"></p>
           <div id="msgImages" class="message-images"></div>
         </div>
@@ -55,7 +55,7 @@
 
       <!-- Compose view -->
       <section id="composeView" class="view hidden">
-        <button class="link" id="cancelCompose">← Cancel</button>
+        <button type="button" class="link" id="cancelCompose">← Cancel</button>
 
         <form id="composeForm" class="compose">
           <input type="text" id="to" placeholder="To" required />

@@ -14,7 +14,7 @@ npm run build        # bundles functions from functions/ into dist/ (esbuild)
 npm run deploy       # molnos CLI: apply molnos.json against your instance (create/refresh everything)
 ```
 
-Prereqs: MolnOS Core 2.0+ running at `http://localhost:3000`, `molnos` CLI ≥ 2.0 on PATH, Node.js 24+, and a working SMTP path for magic links (Mailpit or any provider; values only need to exist for boot). The initial user's email must be the account you sign in with.
+Prereqs: MolnOS Core 2.0+ running (this deployment targets `http://127.0.0.1:3310`), `molnos` CLI ≥ 2.0 on PATH, Node.js 24+, and a working SMTP path for magic links (Mailpit or any provider; values only need to exist for boot). The initial user's email must be the account you sign in with.
 
 ## Repository map
 

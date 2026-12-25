@@ -1,7 +1,7 @@
 /* Configuration */
 
 // Set this to your MolnOS API root endpoint
-const API_BASE_URL = 'http://localhost:3000';
+const API_BASE_URL = 'http://127.0.0.1:3310';
 const BUCKET_ID = 'inbox-bucket';
 
 // TODO
