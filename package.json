@@ -19,7 +19,9 @@
     "diff": "molnos iac diff molnos.json",
     "sync": "npm run build && molnos iac apply molnos.json --prune",
     "deploy": "npm run build && molnos iac apply molnos.json",
-    "destroy": "molnos context destroy inbox-demo --force"
+    "destroy": "molnos context destroy inbox-demo --force",
+    "lint": "npx @biomejs/biome check functions site tests build.mjs",
+    "test": "node build.mjs && node --test \"tests/**/*.test.mjs\""
   },
   "devDependencies": {
     "@biomejs/biome": "latest",

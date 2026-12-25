@@ -1,0 +1,40 @@
+name: Build
+
+permissions: read-all
+
+on:
+  push:
+    branches:
+      - 'main'
+  pull_request:
+    branches:
+      - 'main'
+  workflow_call:
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      # No Playwright e2e here: the flows drive the app against a real
+      # MolnOS instance, which a GitHub runner does not have.
+      - name: Smoke tests (build + manifest/endpoint consistency)
+        run: npm test
